@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络与新媒体专业介绍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a73e8;
+            --primary-blue-dark: #1557b0;
+            --primary-blue-light: #e8f0fe;
+            --primary-blue-hover: #1967d2;
+            --secondary-blue: #4285f4;
+            --accent-blue: #8ab4f8;
+            --light-blue: #f1f8ff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #5f6368;
+            --text-light: #9aa0a6;
+            --bg-white: #ffffff;
+            --bg-light: #f8f9fa;
+            --border-light: #e0e0e0;
+            --gradient-start: #1a73e8;
+            --gradient-end: #4285f4;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(26,115,232,0.15);
+            --shadow-lg: 0 8px 30px rgba(26,115,232,0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        /* ===== Hero 区域 ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 50%, #f1f8ff 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 100px 24px 60px;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.4;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(26,115,232,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(66,133,244,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(138,180,248,0.05) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(26,115,232,0.1);
+            color: var(--primary-blue);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 32px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue-light);
+            border-color: var(--primary-blue);
+        }
+
+        /* 浮动装饰元素 */
+        .floating-element {
+            position: absolute;
+            border-radius: 16px;
+            background: white;
+            box-shadow: var(--shadow-md);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-1 {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .float-2 {
+            width: 120px;
+            height: 60px;
+            top: 25%;
+            right: 10%;
+            animation-delay: 1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+        }
+
+        .float-3 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 12%;
+            animation-delay: 2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .float-4 {
+            width: 90px;
+            height: 90px;
+            bottom: 30%;
+            right: 8%;
+            animation-delay: 3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        /* ===== 专业概述 ===== */
+        .section {
+            padding: 100px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--primary-blue-light);
+            color: var(--primary-blue);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .overview-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 32px;
+            border: 1px solid var(--border-light);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overview-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-blue);
+        }
+
+        .overview-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .overview-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--primary-blue-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .overview-card:hover .overview-icon {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+        }
+
+        .overview-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .overview-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== 核心课程 ===== */
+        .courses-section {
+            background: linear-gradient(180deg, var(--bg-light) 0%, white 100%);
+            padding: 100px 24px;
+        }
+
+        .courses-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .course-number {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-blue-light);
+            line-height: 1;
+            opacity: 0.6;
+        }
+
+        .course-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-blue-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+
+        .course-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .course-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .course-tag {
+            display: inline-block;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 12px;
+        }
+
+        /* ===== 技能矩阵 ===== */
+        .skills-section {
+            padding: 100px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-item {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-item:hover {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skill-item:hover .skill-icon {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .skill-item:hover .skill-name {
+            color: white;
+        }
+
+        .skill-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--primary-blue-light);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 16px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        /* ===== 就业方向 ===== */
+        .career-section {
+            background: linear-gradient(180deg, white 0%, var(--bg-light) 100%);
+            padding: 100px 24px;
+        }
+
+        .career-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .career-card {
+            background: white;
+            border-radius: 20px;
+            padding: 36px 28px;
+            border: 1px solid var(--border-light);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .career-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            transition: height 0.4s ease;
+            z-index: 0;
+        }
+
+        .career-card:hover::after {
+            height: 100%;
+        }
+
+        .career-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .career-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .career-card:hover .career-icon,
+        .career-card:hover h4,
+        .career-card:hover p,
+        .career-card:hover .career-salary {
+            color: white;
+        }
+
+        .career-card:hover .career-icon {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .career-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-blue-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .career-card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        .career-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .career-salary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-blue-light);
+            color: var(--primary-blue);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .career-card:hover .career-salary {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ===== 数据统计 ===== */
+        .stats-section {
+            padding: 80px 24px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .stats-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* ===== 时间线 ===== */
+        .timeline-section {
+            padding: 100px 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 48px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -33px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 32px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-blue);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            background: var(--primary-blue-light);
+            color: var(--primary-blue);
+            padding: 4px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .timeline-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 60px 24px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        /* ===== 动画 ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* ===== 滚动显示动画 ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 120px 20px 60px;
+            }
+
+            .floating-element {
+                display: none;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .overview-grid,
+            .courses-grid,
+            .skills-grid,
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .timeline-dot {
+                left: -26px;
+                width: 16px;
+                height: 16px;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">📡</div>
+                <span>网络与新媒体</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#overview">专业概述</a></li>
+                <li><a href="#courses">核心课程</a></li>
+                <li><a href="#skills">技能矩阵</a></li>
+                <li><a href="#career">就业方向</a></li>
+                <li><a href="#timeline">培养路径</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero">
+        <div class="hero-bg-pattern"></div>
+
+        <div class="floating-element float-1">💻</div>
+        <div class="floating-element float-2">
+            <span style="width:8px;height:8px;background:#1a73e8;border-radius:50%;"></span>
+            <span style="width:8px;height:8px;background:#4285f4;border-radius:50%;"></span>
+            <span style="width:8px;height:8px;background:#8ab4f8;border-radius:50%;"></span>
+        </div>
+        <div class="floating-element float-3">🎬</div>
+        <div class="floating-element float-4">📊</div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🎓</span> 教育部特设专业 · 文学学士
+            </div>
+            <h1 class="hero-title">
+                连接世界<br>
+                <span class="highlight">创造未来</span>
+            </h1>
+            <p class="hero-subtitle">
+                网络与新媒体专业 —— 融合新闻传播、数字技术与创意设计，培养全媒体时代的复合型人才
+            </p>
+            <div class="hero-buttons">
+                <a href="#overview" class="btn btn-primary">
+                    <span>📖</span> 了解专业
+                </a>
+                <a href="#career" class="btn btn-secondary">
+                    <span>🚀</span> 就业前景
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业概述 -->
+    <section class="section" id="overview">
+        <div class="section-header reveal">
+            <span class="section-tag">专业概述</span>
+            <h2 class="section-title">为什么选择网络与新媒体？</h2>
+            <p class="section-desc">顺应数字化浪潮，掌握全媒体传播能力，成为连接信息与受众的桥梁</p>
+        </div>
+        <div class="overview-grid">
+            <div class="overview-card reveal">
+                <div class="overview-icon">🌐</div>
+                <h3>跨学科融合</h3>
+                <p>整合新闻传播学、计算机科学、艺术设计等多学科知识，培养具备"技术+内容+运营"三维能力的复合型人才，适应全媒体时代的多元需求。</p>
+            </div>
+            <div class="overview-card reveal">
+                <div class="overview-icon">📱</div>
+                <h3>前沿技术驱动</h3>
+                <p>紧跟人工智能、大数据、虚拟现实等前沿技术，学习短视频制作、数据新闻、交互设计、社交媒体运营等核心技能。</p>
+            </div>
+            <div class="overview-card reveal">
+                <div class="overview-icon">💡</div>
+                <h3>创新实践导向</h3>
+                <p>强调项目制学习，通过真实案例和校企合作项目，培养解决实际问题的能力，毕业即具备行业竞争力。</p>
+            </div>
+            <div class="overview-card reveal">
+                <div class="overview-icon">🎯</div>
+                <h3>广阔就业前景</h3>
+                <p>覆盖互联网、传媒、广告、电商、教育等多个行业，可从事内容运营、新媒体策划、数据分析、品牌传播等热门岗位。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心课程 -->
+    <section class="courses-section" id="courses">
+        <div class="courses-container">
+            <div class="section-header reveal">
+                <span class="section-tag">课程体系</span>
+                <h2 class="section-title">核心课程一览</h2>
+                <p class="section-desc">理论与实践并重，构建完整的全媒体知识体系</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card reveal">
+                    <span class="course-number">01</span>
+                    <div class="course-icon">✍️</div>
+                    <h4>网络新闻采编</h4>
+                    <p>掌握网络新闻的采集、写作、编辑与发布流程，学习多媒体叙事与数据新闻制作方法。</p>
+                    <span class="course-tag">必修 · 3学分</span>
+                </div>
+                <div class="course-card reveal">
+                    <span class="course-number">02</span>
+                    <div class="course-icon">🎨</div>
+                    <h4>数字媒体设计</h4>
+                    <p>学习平面设计、UI/UX设计原理，掌握Photoshop、Illustrator、Figma等专业设计工具。</p>
+                    <span class="course-tag">必修 · 3学分</span>
+                </div>
+                <div class="course-card reveal">
+                    <span class="course-number">03</span>
+                    <div class="course-icon">🎬</div>
+                    <h4>视听内容制作</h4>
+                    <p>从脚本策划到后期剪辑，系统学习短视频、纪录片、直播等视听内容的创作全流程。</p>
+                    <span class="course-tag">必修 · 4学分</span>
+                </div>
+                <div class="course-card reveal">
+                    <span class="course-number">04</span>
+                    <div class="course-icon">📊</div>
+                    <h4>新媒体数据分析</h4>
+                    <p>运用Python、R等工具进行数据采集与分析，掌握用户画像、传播效果评估等数据驱动方法。</p>
+                    <span class="course-tag">必修 · 3学分</span>
+                </div>
+                <div class="course-card reveal">
+                    <span class="course-number">05</span>
+                    <div class="course-icon">🤖</div>
+                    <h4>人工智能与媒体</h4>
+                    <p>探索AI在内容生成、智能推荐、虚拟主播等领域的应用，了解AIGC技术原理与实践。</p>
+                    <span class="course-tag">选修 · 2学分</span>
+                </div>
+                <div class="course-card reveal">
+                    <span class="course-number">06</span>
+                    <div class="course-icon">📢</div>
+                    <h4>社交媒体运营</h4>
+                    <p>深入研究微博、微信、抖音、小红书等平台运营策略，掌握内容策划与社群管理技巧。</p>
+                    <span class="course-tag">必修 · 3学分</span>
+                </div>
+                <div class="course-card reveal">
+                    <span class="course-number">07</span>
+                    <div class="course-icon">🌐</div>
+                    <h4>网页设计与开发</h4>
+                    <p>学习HTML/CSS/JavaScript前端技术，能够独立完成响应式网站设计与开发。</p>
+                    <span class="course-tag">必修 · 3学分</span>
+                </div>
+                <div class="course-card reveal">
+                    <span class="course-number">08</span>
+                    <div class="course-icon">📈</div>
+                    <h4>数字营销与品牌</h4>
+                    <p>学习SEO/SEM、信息流广告、KOL营销等数字营销手段，培养品牌策划与传播能力。</p>
+                    <span class="course-tag">选修 · 2学分</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能矩阵 -->
+    <section class="skills-section" id="skills">
+        <div class="section-header reveal">
+            <span class="section-tag">能力培养</span>
+            <h2 class="section-title">核心技能矩阵</h2>
+            <p class="section-desc">四大维度全方位提升，打造不可替代的竞争力</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-item reveal">
+                <div class="skill-icon">✍️</div>
+                <div class="skill-name">内容创作</div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-icon">🎬</div>
+                <div class="skill-name">视频制作</div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-icon">🎨</div>
+                <div class="skill-name">视觉设计</div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-icon">💻</div>
+                <div class="skill-name">前端开发</div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-icon">📊</div>
+                <div class="skill-name">数据分析</div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-icon">📱</div>
+                <div class="skill-name">平台运营</div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-icon">🤖</div>
+                <div class="skill-name">AI应用</div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-icon">📢</div>
+                <div class="skill-name">品牌传播</div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-icon">🔍</div>
+                <div class="skill-name">用户研究</div>
+            </div>
+            <div class="skill-item reveal">
+                <div class="skill-icon">🌐</div>
+                <div class="skill-name">跨文化传播</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据统计 -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item reveal">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">开设院校</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">就业率</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number">12K+</div>
+                <div class="stat-label">平均起薪</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">合作企业</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 就业方向 -->
+    <section class="career-section" id="career">
+        <div class="career-container">
+            <div class="section-header reveal">
+                <span class="section-tag">职业发展</span>
+                <h2 class="section-title">多元就业方向</h2>
+                <p class="section-desc">从内容创作到技术实现，从运营策划到数据洞察，无限可能等你探索</p>
+            </div>
+            <div class="career-grid">
+                <div class="career-card reveal">
+                    <div class="career-icon">✍️</div>
+                    <h4>内容运营</h4>
+                    <p>负责新媒体平台内容策划、撰写与发布，打造爆款内容，提升品牌影响力与用户粘性。</p>
+                    <span class="career-salary">💰 8K-20K/月</span>
+                </div>
+                <div class="career-card reveal">
+                    <div class="career-icon">🎬</div>
+                    <h4>视频编导</h4>
+                    <p>策划并制作短视频、直播、纪录片等视听内容，把控创意方向与制作质量。</p>
+                    <span class="career-salary">💰 10K-25K/月</span>
+                </div>
+                <div class="career-card reveal">
+                    <div class="career-icon">📊</div>
+                    <h4>数据分析师</h4>
+                    <p>运用数据分析工具洞察用户行为，优化传播策略，为决策提供数据支撑。</p>
+                    <span class="career-salary">💰 12K-30K/月</span>
+                </div>
+                <div class="career-card reveal">
+                    <div class="career-icon">🎨</div>
+                    <h4>UI/UX设计师</h4>
+                    <p>设计数字产品界面与交互体验，提升用户满意度与产品转化率。</p>
+                    <span class="career-salary">💰 10K-28K/月</span>
+                </div>
+                <div class="career-card reveal">
+                    <div class="career-icon">📢</div>
+                    <h4>品牌策划</h4>
+                    <p>制定品牌传播策略，策划营销活动，塑造品牌形象，提升市场认知度。</p>
+                    <span class="career-salary">💰 12K-35K/月</span>
+                </div>
+                <div class="career-card reveal">
+                    <div class="career-icon">💻</div>
+                    <h4>前端开发工程师</h4>
+                    <p>开发响应式网页与Web应用，实现交互功能，优化用户体验。</p>
+                    <span class="career-salary">💰 15K-40K/月</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 培养路径 -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-header reveal">
+            <span class="section-tag">成长路径</span>
+            <h2 class="section-title">四年培养计划</h2>
+            <p class="section-desc">循序渐进，从入门到精通，每一步都有明确目标</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">大一 · 夯实基础</span>
+                    <h4>新闻传播学概论 + 数字技术入门</h4>
+                    <p>学习新闻学、传播学基础理论，掌握Office、PS等基础工具，培养媒介素养与审美能力。参与校园媒体实践，初步接触内容创作。</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">大二 · 技能进阶</span>
+                    <h4>视听制作 + 网页开发 + 数据分析</h4>
+                    <p>系统学习视频拍摄剪辑、网页设计与开发、新媒体数据分析等核心技能。加入工作室或实验室，参与真实项目实战，积累作品集。</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">大三 · 专业深化</span>
+                    <h4>方向选择 + 企业实习 + 竞赛历练</h4>
+                    <p>根据个人兴趣选择内容运营、技术开发或数据分析等方向深入钻研。进入互联网企业或传媒机构实习，参加"大广赛""挑战杯"等专业竞赛。</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">大四 · 职业启航</span>
+                    <h4>毕业设计 + 求职就业/考研深造</h4>
+                    <p>完成毕业设计或毕业论文，展示四年学习成果。积极参加校招，或选择考研、出国深造，开启职业生涯新篇章。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>📡 网络与新媒体专业</h3>
+                    <p>培养具备全媒体传播能力、数字技术应用能力和创新思维的高素质复合型人才，服务国家数字经济发展战略。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="#overview">专业概述</a></li>
+                        <li><a href="#courses">核心课程</a></li>
+                        <li><a href="#skills">技能矩阵</a></li>
+                        <li><a href="#career">就业方向</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>相关资源</h4>
+                    <ul>
+                        <li><a href="#">招生简章</a></li>
+                        <li><a href="#">师资力量</a></li>
+                        <li><a href="#">实验室介绍</a></li>
+                        <li><a href="#">校友风采</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>联系我们</h4>
+                    <ul>
+                        <li><a href="#">招生咨询</a></li>
+                        <li><a href="#">校企合作</a></li>
+                        <li><a href="#">学术交流</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p> 网络与新媒体专业 · 探索数字世界的无限可能</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 滚动显示动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 数字动画
+        function animateNumber(element, target, suffix = '') {
+            let current = 0;
+            const increment = target / 60;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + suffix;
+            }, 25);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    const text = statNumber.textContent;
+
+                    if (text.includes('%')) {
+                        animateNumber(statNumber, 98, '%');
+                    } else if (text.includes('K+')) {
+                        statNumber.textContent = '12K+';
+                    } else if (text.includes('+')) {
+                        const num = parseInt(text);
+                        animateNumber(statNumber, num, '+');
+                    }
+
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-item').forEach(el => {
+            statsObserver.observe(el);
+        });
+    </script>
+
+</body>
+</html>
